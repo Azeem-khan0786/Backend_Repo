@@ -1,0 +1,94 @@
+1.What is System Design?
+System Design is the process of designing the architecture, components, and interfaces of a system to meet user and business requirements. It helps define how different parts of a system work together to build a reliable and scalable solution.
+
+System Design focuses on structuring a system to meet functional and non-functional requirements.
+It covers concepts from basic principles to advanced system architecture.
+
+
+Core Building Blocks & Trade-Offs
+
+• Scalability: Handling growth in users, requests, or data by scaling up (bigger machines) or out (more machines).
+• Availability & Reliability: Keeping the app usable despite crashes using redundancy, replication, health checks, and failover.
+• Latency & Caching: Cutting response times with caches, CDNs, and object storage for heavy assets.
+• Asynchronism: Offloading slow or spiky tasks to message queues and background workers.
+• Consistency & Data Modeling: Weighing SQL vs. NoSQL, partitioning/sharding, and CAP-style trade-offs
+
+HLD focuses on the overall system architecture, including major components, databases, services, and communication between them.
+
+LLD focuses on the internal implementation of those components, including classes, methods, database schemas, relationships, and business logic.
+
+Remember this one line:
+HLD
+System-level thinking: What components do we need, and how do they communicate?
+
+LLD
+Code-level thinking: How do we implement each component internally?
+Prioritize these topics:
+- HLD: Load Balancer, API Gateway, Caching, Database Indexing, Replication, Sharding, Message Queues, Microservices.
+- LLD: OOP, SOLID Principles, UML, Class Relationships, Design Patterns, Composition vs Inheritance, Exception Handling.
+Learn HLD to understand how large systems work and LLD to demonstrate how you design and implement maintainable backend code.
+
+3. what is Scalability 
+Scalability is the ability of a system, architecture, or business to handle growing workloads—and shrink back down when demand drops—without sacrificing performance, reliability, or cost-efficiency.
+
+How It Works in Systems & Architecture
+
+• Vertical scaling (scale up): Adding more CPU, RAM, or storage to a single node. It’s straightforward with minimal code changes, but hits hardware ceilings, can require downtime, and leaves a single point of failure.
+• Horizontal scaling (scale out): Adding more servers or instances to share the load. It offers better fault tolerance and headroom, though it adds coordination, networking, and debugging overhead.
+Horizontal and Vertical Scaling | System Design
+Last Updated :
+17 Nov, 2026
+Scaling is the process of increasing a system's capacity to handle growing workloads. Horizontal and vertical scaling are two common methods of expanding system resources.
+
+Scaling can be performed manually or automatically based on demand.
+The choice of scaling method depends on workload, architecture and resource requirements.
+Vertical Scaling
+Vertical scaling, also known as scaling up, involves increasing the resources of an existing machine, such as CPU, RAM or storage, without adding more machines.
+
+Example: Upgrading a database server from 8 GB to 32 GB RAM to handle more database queries.
+
+scaling
+Vertical Scaling
+
+Advantages:
+
+Requires minimal changes to application architecture.
+Avoids communication overhead between multiple nodes.
+Limitations:
+
+Hardware upgrades may require downtime.
+Increasing resources may not resolve application-level bottlenecks.
+Horizontal Scaling
+Horizontal scaling, also known as scaling out, involves adding more machines or application instances to distribute workloads. A load balancer is commonly used to distribute incoming requests across instances.
+
+Example: Increasing the number of application servers from two to six to handle growing user traffic.
+
+scaling2
+Advantages:
+
+Supports dynamic resource allocation through auto-scaling.
+Allows rolling maintenance without necessarily interrupting services when redundancy is configured.
+Limitations:
+
+Makes data synchronization and consistency more challenging when data is distributed.
+Introduces additional network communication overhead.
+Choosing Between Horizontal and Vertical Scaling
+The choice of scaling method depends on the nature of the system's bottleneck.
+
+Vertical Scaling: Choose when a single machine has resource bottlenecks and sufficient hardware expansion is possible.
+Horizontal Scaling: Choose when workloads can be distributed across multiple machines and demand exceeds single-machine capacity.
+Real-world systems can also combine both methods by scaling application servers horizontally and database servers vertically.
+
+Horizontal Vs Vertical Scaling
+Aspect	Horizontal Scaling	Vertical Scaling
+Method	Adds more machines or instances	Upgrades an existing machine
+Capacity	Extends beyond a single machine	Limited by hardware capacity
+Complexity	Higher	Generally lower
+Availability	Supports redundancy across nodes	Requires separate redundancy mechanisms
+Resource Management	Manages multiple machines	Manages resources within a machine
+Cost	Additional infrastructure and operational costs	Higher-capacity hardware costs
+Best Fit
+
+Distributed and rapidly growing applications
+
+Centralized workloads that benefit from additional resources
